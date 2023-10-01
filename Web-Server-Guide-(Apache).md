@@ -121,7 +121,7 @@ Starting with the root directory for your web server: /var/www/html
    * tree /var/www/html
 <br>
 
-<h3 align="center">V HTTPD-Change Port</h3>
+<h3 align="center">V: HTTPD-Change Port</h3>
 
 1. Set up Apache to listen on port 8008: 
 ```
@@ -197,7 +197,7 @@ On the CentOS server you configured -
 2. SCP the csr file to the Certificate Authority
    *
 <br>
-<h3 align="center">V Sign the certificate on the Certificate Authority>/h3>
+<h3 align="center">IV: Sign the certificate on the Certificate Authority>/h3>
 
 On the Certificate Authority Server:
 
