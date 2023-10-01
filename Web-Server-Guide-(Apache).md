@@ -134,11 +134,11 @@ Starting with the root directory for your web server: /var/www/html
 
 4. firewall-cmd --query-port=8008/tcp
 
-5. systemctl start httpd
+5. systemctl restart httpd
 
 <br>
 <br>
-
+<br>
 <h1 align="center">Setting Up Certificate Authority Server</h1>
 <h3 align="center">I: Cert Authority Lab Prep</h3>
 
@@ -214,4 +214,41 @@ websrv.key
 websrv.crt 
 ```
 <br>
+<br>
+<br>
+<h1 align="center">Configuring Apache for HTTPS</h1>
+<br>
+<p align="center">
 
+ _**Description:**_ Use the certificate file (websrv.crt) you created to set up HTTPS on your web server
+
+</p>
+<h3 align="center">I: Setting up Certificate and Key on web server</h3>
+
+On your CentOS Web Server - make sure to copy the files into the following locations:
+
+   1. Web Server certificate: /etc/pki/tls/certs
+
+   2. Web server private key: /etc/pki/tls/private
+
+   3. Install mod-ssl for Apache
+      * yum -y install mod_ssl
+
+   4. Update /etc/httpd/conf.d/ssl.conf
+      * Find SSLCertificateFile and make sure the path and filename match your certificate file
+
+      * Find SSLCertificateKeyFile and make sure the path and filename match your key file
+
+      * Save file
+
+5. Update firewall to allow port 443 - reload firewall
+      * firewall-cmd --permanent --add-port=8008/tcp
+
+      * firewall-cmd --reload
+
+      * firewall-cmd --query-port=8008/tcp
+
+6. Restart httpd
+      * systemctl start httpd
+
+7. Browse to your server using HTTPS
