@@ -6,7 +6,7 @@
 2- Create an index.html file in /var/www/html if one does not already exist (simply doing server# echo "Hello World" >/var/www/html/index.html will suffice) 
 
 3- Disable the Apache "Testing 123" sample page
-   * use cmd mv ( mv /etc/httpd/conf.d/welcome.conf /etc/httpd/conf.d/welcome.txt for example)
+    * use cmd mv ( mv /etc/httpd/conf.d/welcome.conf /etc/httpd/conf.d/welcome.txt for example)
 <br>
 <h3 align="center">1. Download & Installation</h3>
 
@@ -14,15 +14,15 @@
 
 2- Check and confirm the integration of the module into Apache:
 
-   * cd /etc/httpd/conf.d/mod_security.conf
+    * cd /etc/httpd/conf.d/mod_security.conf
 
-   * httpd -M | grep security
+    * httpd -M | grep security
 
 4- Now restart the Apache and verify whether the Mod_security module is loaded on restart in the Apache logs: 
 
-   * systemctl restart httpd 
+    * systemctl restart httpd 
 
-   * tail /etc/httpd/logs/error_log 
+    * tail /etc/httpd/logs/error_log 
 
 6- cd
 
@@ -34,21 +34,21 @@
 ```
 8- Core Ruleset Configuration
 
-   * yum -y install mod_security_crs 
+    * yum -y install mod_security_crs 
 
 9- Core Ruleset Modification 
-   * cd /etc/httpd/modsecurity.d/activated_rules and do the following:
+    * cd /etc/httpd/modsecurity.d/activated_rules and do the following:
 
-   * vi modsecurity_crs_21_protocol_anomalies.conf
+    * vi modsecurity_crs_21_protocol_anomalies.conf
 
-   * Find the rule to "Check that the host header is not an IP address"
+    * Find the rule to "Check that the host header is not an IP address"
 
-   * Place a "#" before the line that starts
+    * Place a "#" before the line that starts
      ```
      # SecRule REQUEST_HEADERS:Host "^[\d.:+$" "phase:2,rev:'2',:ver...
      ```
-   * Save the file to disable that rule
+    * Save the file to disable that rule
 
-   * Restart Apache web server
+    * Restart Apache web server
      
 
