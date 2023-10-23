@@ -1,0 +1,54 @@
+<br>
+<h1 align="center">Setting Up Mod_Security</h1>
+<h3 align="center">Pre-Lab stuff</h3>
+1- Launch Apache-base VM 
+
+2- Create an index.html file in /var/www/html if one does not already exist (simply doing server# echo "Hello World" >/var/www/html/index.html will suffice) 
+
+3- Disable the Apache "Testing 123" sample page
+   * use cmd mv ( mv /etc/httpd/conf.d/welcome.conf /etc/httpd/conf.d/welcome.txt for example)
+<br>
+<h3 align="center">1. Download & Installation</h3>
+
+1- yum install mod_security -y
+
+2- Check and confirm the integration of the module into Apache:
+
+   * cd /etc/httpd/conf.d/mod_security.conf
+
+   * httpd -M | grep security
+
+4- Now restart the Apache and verify whether the Mod_security module is loaded on restart in the Apache logs: 
+
+   * systemctl restart httpd 
+
+   * tail /etc/httpd/logs/error_log 
+
+6- cd
+
+7- Inspect  /etc/httpd/conf.d/mod_security.conf and look for
+```
+# ModSecurity Core Rules Set configuration
+  IncludeOptional modsecurity.d/*.conf
+  IncludeOptional modsecurity.d/activated_rules/*.conf
+```
+8- Core Ruleset Configuration
+
+   * yum -y install mod_security_crs 
+
+9- Core Ruleset Modification 
+   * cd /etc/httpd/modsecurity.d/activated_rules and do the following:
+
+   * vi modsecurity_crs_21_protocol_anomalies.conf
+
+   * Find the rule to "Check that the host header is not an IP address"
+
+   * Place a "#" before the line that starts
+     ```
+     # SecRule REQUEST_HEADERS:Host "^[\d.:+$" "phase:2,rev:'2',:ver...
+     ```
+   * Save the file to disable that rule
+
+   * Restart Apache web server
+     
+
