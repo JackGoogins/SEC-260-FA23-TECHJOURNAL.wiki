@@ -44,9 +44,11 @@
     * Find the rule to "Check that the host header is not an IP address"
 
     * Place a "#" before the line that starts
+
      ```
      # SecRule REQUEST_HEADERS:Host "^[\d.:+$" "phase:2,rev:'2',:ver...
      ```
+
     * Save the file to disable that rule
 
     * Restart Apache web server
