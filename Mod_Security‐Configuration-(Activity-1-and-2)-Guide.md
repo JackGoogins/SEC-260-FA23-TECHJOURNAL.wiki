@@ -52,5 +52,39 @@
     * Save the file to disable that rule
 
     * Restart Apache web server
+
+
+<h1 align="center">Common Attack Type Protection</h1>
+<h3 align="center">XSS Attack:-</h3>
+
+* Open a browser and request a "simulated" bad page from your server with the <script> tag at the end of URL. Such as:
+```
+http://192.168.1.20/??<script>XSS_Attack</script>
+```
+* Monitor the modsec_audit.log in the /var/log/httpd folder
+```
+cd /var/log/httpd    
+vi modsec_audit.log
+```
+
+<h3 align="center">Directory Traversal Attack:-</h3>
+
+* Open a browser and attempt a simulated directory traversal using a URL like the one below.
+```
+http://server-ip/?../../boot
+```
+* Monitor the modsec_audit.log in the /var/log/httpd folder
+
+<h3 align="center">Telnet Web Client:-</h3>
+
+```
+yum install telnet telnet-server -y
+```
+* telnet <ip address of VM> 80
+
+<h1 align="center">Apache Mod_Evasive Lab</h1>
+<h3 align="center">Pre-Lab Setup</h3>
+
+
      
 
